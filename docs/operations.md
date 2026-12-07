@@ -439,3 +439,10 @@ Controller uplink 는 이미 `chart_demo` (dummy) 와 `chart_real` (TimescaleDB
 ## 마무리
 
 이 일곱 축은 KS X 3267 표준 준수와 직접 관계가 없다.  그런데 검증을 마친 뒤 실 운영에 붙이는 순간부터 **없으면 UI 가 실사용 불가 상태** 가 된다 — 슬레이브 삭제 시도 → 504 → rollback → 유령 device 계속 잔존, dummy 이력이 UI 카드에 며칠씩 남아 실 데이터를 가림, 같은 버스 안 슬레이브들이 addr 없이 alias 만으로 구분 불가, alias 편집을 위해 매번 상세 화면으로 왕복, alarm rule 은 오타 metric 으로 조용히 실패, HMI 차트는 firmware 만 발행 수단.  §7 은 이 여섯 축을 얹은 리팩터가 다시 새 결함을 심는 걸 잡아낸 회수 세션.  표준 준수가 "부수지 않는 조건" 이라면, 이 일곱 축은 "실제로 굴러가는 조건 + 리팩터가 갚아야 할 자체 리뷰 부채" 다.
+
+---
+
+*v1.2 (2026-12) 주: 이 문서는 서버·웹 쪽 운영 편의성을 다룬다. 같은 시기 이후 제어기 쪽에서 나온 것 —
+탈락 노드가 서버로 계속 발행되던 문제, 제어기 단독 30일 이력, 자동 제어 — 은
+[field-lessons.md](field-lessons.md) · [automation.md](automation.md) 에 따로 정리했다.
+§5 의 "Alarm/Auto rule" 은 서버 쪽 규칙이고, automation.md 의 규칙 엔진은 제어기 펌웨어 안에서 도는 별개 계층이다.*

@@ -7,6 +7,24 @@ KS X 3267 (RS485 Modbus RTU) 기반 스마트팜 게이트웨이 · HMI · 백�
 > 표준 스택 (KS X 3267 / 3286 / 3269) 만을 서술합니다. 사설로 병행 운영되던
 > 초기 세대 (레거시) 스택은 이 공개본의 범위 밖입니다.
 
+## v1.2 갱신 요약 (2026-12)
+
+본문은 2026-08 초 시점의 서술이다. 그 뒤 바뀌거나 더해진 것을 여기 모으고, 자세한 내용은 새 문서로 보낸다. 본문은 고치지 않았다.
+
+| 무엇이 | 어떻게 | 문서 |
+|---|---|---|
+| Slave MCU | 새 노드는 전부 ESP32-S3 (마스터와 같은 회로). 본문의 "Slave-c3" 절은 초기 세대 기준 | [stack-decisions.md](stack-decisions.md) ADR-009 · [firmware/README.md](../firmware/README.md) |
+| 버스 | 두 라인을 "센서용 / 구동기용" 으로 나눠 가정하지 않는다. 종류는 노드의 속성 | [field-lessons.md](field-lessons.md) §3 |
+| 사설 discovery | 표준만 말해야 하는 빌드에서는 **기본으로 끔** | [field-lessons.md](field-lessons.md) §4 |
+| 타이밍 | 응답 타임아웃과 최소 프레임 간격을 짝으로 관리, 간격은 버스 락 안에서 | [field-lessons.md](field-lessons.md) §5 |
+| 명령 프레임 | 단순 명령도 4워드 블록 전체를 쓴다. 생성 경로는 마스터의 한 모듈뿐 | [field-lessons.md](field-lessons.md) §6 |
+| 제어권 (CONTROL) | 디폴트 맵 3267 노드에는 내지 않는다. 본문 §4.4 의 F-2 · CONTROL 서술은 그 전 해석 | [verification.md](verification.md) N-5 정정 |
+| 탈락 노드 | 유예 뒤 송신 중단 — HMI 링크와 서버 업링크가 같은 판정 함수를 쓴다 | [field-lessons.md](field-lessons.md) §7 |
+| 로컬 이력 | 1분 × 30일을 플래시에, SD 카드로 CSV 반출, 시각원은 HMI 의 RTC | [stack-decisions.md](stack-decisions.md) ADR-011 |
+| 자동 제어 | 마스터 펌웨어의 규칙 엔진 + HMI "자동" 탭 | [automation.md](automation.md) |
+| EC 노드 | 측정기 내부 I2C 버스 수동 스니핑 백엔드 | [ec-terminal-sniffer.md](ec-terminal-sniffer.md) |
+| KS X 3288 | 마스터 쪽 구현 (양액기 폴링·제어권). 슬레이브는 범위 밖 | [verification.md](verification.md) §7.3 |
+
 ---
 
 ## 목차
@@ -689,7 +707,10 @@ KS X 3286 은 이런 노드가 **자기 register map (spec) 을 광고** 하도�
 | Frontend: 30+ 카드, KsxVerify 위젯, device-audit, addr/alias UI | 완료 |
 | KS X 3267 전수 검증 (default map 범위, 비적합 4 건 fix) | 완료 |
 | KS X 3286 vendor spec fetch (SPIFFS/HTTP) | 진행 중 (설계 완료) |
-| KS X 3288 양액기 | 미시작 |
+| KS X 3288 양액기 | ~~미시작~~ → 마스터 쪽 구현 (v1.2). 슬레이브는 범위 밖 |
+| 제어기 단독 이력 (1분 × 30일, 플래시) + SD CSV 반출 + RTC 시각 | 완료 (v1.2) |
+| 자동 제어 규칙 엔진 + HMI 자동 탭 | 완료 (v1.2) — SD 전이 기록은 실카드 미확인 |
+| Slave-s3 (센서 co2 / ec / soil / demo, 구동기 act) | 완료 (v1.2) |
 
 ### 10.2 버스 · 포트 라벨 관례
 
@@ -712,6 +733,9 @@ KS X 3286 은 이런 노드가 **자기 register map (spec) 을 광고** 하도�
 | `docs/verification.md` | KS X 3267 명령별 판정 기준, 검증 워크플로우, 발견 · 수정 이력 |
 | `docs/discovery.md` | 디스커버리 삼단, GPIO per-port, 3-tier addr fallback, audit 이벤트 상세 |
 | `docs/vendor-spec.md` | KS X 3286 spec fetch 설계, SPIFFS/NVS 캐시 정책 |
+| `docs/field-lessons.md` | 검증 이후 남의 장비·실물과 물려 보며 나온 것 (v1.2) |
+| `docs/automation.md` | 자동 제어 규칙 엔진과 HMI 편집 화면 (v1.2) |
+| `docs/ec-terminal-sniffer.md` | 통신 출력이 없는 측정기를 표준 노드로 (v1.2) |
 
 ### 10.4 용어
 
@@ -719,7 +743,7 @@ KS X 3286 은 이런 노드가 **자기 register map (spec) 을 광고** 하도�
 |---|---|
 | **Node** | KS X 3267 의 노드 (센서 · 구동기 · 제어기). |
 | **Master** | 본 프로젝트의 게이트웨이 (ESP32-S3). KS X 3267 의 제어기 역할. |
-| **Slave** | 본 프로젝트의 센서 · 구동기 노드 (ESP32-C3). |
+| **Slave** | 본 프로젝트의 센서 · 구동기 노드 (ESP32-S3, 초기 세대는 ESP32-C3). |
 | **HMI** | 현장 터미널 (JC-ESP32-P4-M3, LVGL). |
 | **BUS** | 물리 RS485 커넥터 하나. 마스터는 BUS#1, BUS#2 두 채널 보유. |
 | **Snapshot** | 마스터가 폴링 후 정규화하여 MQTT 로 발행하는 값 집합. |
