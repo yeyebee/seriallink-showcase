@@ -319,7 +319,7 @@ subfield alloc 실패 시 이미 만든 obj destroy + memset rollback (좀비 �
 
 | # | 심각도 | 항목 | fix |
 |---|---|---|---|
-| F-1 | CRITICAL | Master snapshot JSON buffer 트루케이션 → 24ch 노드 후반 채널 (SW#13~16, OC#5~8) 이 HMI UI 카드 자체 미노출 (header 130B + entry 60B × ch, 768B 로는 10~12ch 만 담김) | buffer 768 → 2048 B 확대 (HMI 파서 라인 상한 2400 B 이미 수용) |
+| F-1 | CRITICAL | Master snapshot JSON buffer 트루케이션 → 24ch 노드 후반 채널 (SW#13\~16, OC#5\~8) 이 HMI UI 카드 자체 미노출 (header 130B + entry 60B × ch, 768B 로는 10\~12ch 만 담김) | buffer 768 → 2048 B 확대 (HMI 파서 라인 상한 2400 B 이미 수용) |
 | F-2 | CRITICAL | Slave CONTROL(§6.1.4.1) 처리 불완전 — code 값 (LOCAL/REMOTE/MANUAL) 무시하고 OPID 만 echo → LOCAL 모드에서도 원격 SW 처리 = 표준 위반 | `s_control_code` 상태 저장 + 채널 status override (SW→299, OC→399) + NPN write skip |
 | F-3 | MEDIUM | 외부 NPN relay downstream 실패 시 slave 는 status = SW_ON 유지 → 상태 거짓 반영 (UI "ON" 인데 실 relay OFF) | 실패 시 status = 900 (VENDOR_MIN, "NPN_UNREACHABLE") + node_status = ERROR |
 | F-4 | MEDIUM | MQTT `mb_write` handler 는 sync + kick 미호출 → verify widget 이 status 반영을 5 s poll 까지 대기 → flakiness | mb_write/mb_write1 성공 시 50 ms delay + `poller_kick_one` (HMI 경로와 반영 latency 동조) |
