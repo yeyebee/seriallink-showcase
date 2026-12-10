@@ -708,8 +708,8 @@ C3 두 대(센서/구동기)가 외형도 같고 USB로 구분도 안 된다. �
 **해결 — 부팅 배너와 주기 비콘:**
 
 ```
-KSNODE_ID  type=SENSOR  mac=AC:A7:04:D1:8F:9C  addr=1  ch=19  baud=38400
-KSID:      type=SENSOR  mac=AC:A7:04:D1:8F:9C  addr=1        (~30초 주기)
+KSNODE_ID  type=SENSOR  mac=00:00:5E:00:53:01  addr=1  ch=19  baud=38400
+KSID:      type=SENSOR  mac=00:00:5E:00:53:01  addr=1        (~30초 주기)
 ```
 
 칩 efuse MAC이 보드별 유일 식별자다. **플래시 전에 반드시 대상 포트의 배너를 먼저 읽어
