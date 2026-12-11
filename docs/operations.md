@@ -165,7 +165,7 @@ struct SensorPruneBody {
 
 ### 2.3 dim.id lookup — 초기 500 원인
 
-`sensor_data_v2.device_id` 는 **smallint FK** (devices_dim.id 참조). 문자열 `S-093307FC` 를 이 컬럼에 그대로 bind 하면 sqlx 타입 강제라 조용히 실패하지 않고 500 이 튄다. 초기 구현에서 이 lookup 을 빼먹었다가 즉시 걸림.
+`sensor_data_v2.device_id` 는 **smallint FK** (devices_dim.id 참조). 문자열 `S-0E5F6A7B` 를 이 컬럼에 그대로 bind 하면 sqlx 타입 강제라 조용히 실패하지 않고 500 이 튄다. 초기 구현에서 이 lookup 을 빼먹었다가 즉시 걸림.
 
 수정판은 **문자열 → dim.id 를 별도 SELECT 로 미리 뽑고**, 이어지는 DELETE 는 `i16` 로 bind. subquery 로 우회하는 것보다 실패시 404 명시 응답이 가능해서 이 방식이 낫다.
 

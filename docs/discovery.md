@@ -353,7 +353,7 @@ MQTT payload 예시.
 ```json
 {
   "event": "moved",
-  "serial": "0x8D296DD8",
+  "serial": "0x0A1B2C3D",
   "bus": 2,
   "from_port": 3,
   "to_port": 5,
@@ -363,7 +363,7 @@ MQTT payload 예시.
 
 {
   "event": "added",
-  "serial": "0x093307FC",
+  "serial": "0x0E5F6A7B",
   "bus": 1,
   "port": 2,
   "addr": 2,

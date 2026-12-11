@@ -129,9 +129,9 @@ I ACTUATOR: ch1 opid=12276 op=201 → status=201 remain=0s
 [verify UI 상 각 결과 detail]
 CertAuthority=0x0000, CompanyCode=0x0000
 ProductType=2 (ACTUATOR)  ProductCode=0  ProtocolVersion=10
-ChannelNumber=24  SerialNumber=0x8D296DD8
+ChannelNumber=24  SerialNumber=0x0A1B2C3D
 TX: 01 03 00 00 00 08 44 0C
-RX: 01 03 10 00 00 00 00 02 00 00 00 0A 00 18 00 8D 29 6D D8 CRC CRC
+RX: 01 03 10 00 00 00 00 02 00 00 00 0A 00 18 00 0A 1B 2C 3D CRC CRC
 ```
 
 심사원이 자체 wire sniff (외부 도구 or `ksx_sniff.py`) 결과와 byte 단위 대조 가능.

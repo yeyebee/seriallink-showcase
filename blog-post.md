@@ -1006,7 +1006,7 @@ else { evt = MOVED; from = existing->addr;               // 다른 위치 이동
 
 ```
 smartfarm/controller/<mac>/discovery
-  {"event":"moved","serial":"0x8D296DD8","bus":2,
+  {"event":"moved","serial":"0x0A1B2C3D","bus":2,
    "from_port":3,"to_port":5,"addr":5,"ts_ms":...}
 ```
 
