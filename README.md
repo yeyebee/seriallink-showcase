@@ -4,9 +4,25 @@
 > 를 직접 구현하고 **표준 적합성을 전수 검증**한 기록의 공개 스냅샷입니다.
 > 2026년 하반기 갱신(v1.2)에서는 검증 **이후** — 남의 장비와 물려 보고, 제어기 혼자 30일을 버티게 하고,
 > 표준 위에 자동 제어를 얹은 이야기 — 를 더했습니다.
+> v1.3 에서는 시야를 넓혀, 이 제어기가 놓인 **제품군 전체**와 **두 서버 사이의 이전 과정**을 더했습니다.
 
 **개발 프로젝트**. 이 저장소는 실 개발 저장소(사설) 의 아키텍처·설계·블로그 원고를
 독자가 참조할 수 있도록 정리한 공개 스냅샷이며, 실 소스와 운영 좌표는 포함하지 않습니다.
+
+---
+
+## 제품군에서 이 저장소의 자리
+
+통합제어기는 같은 이름 아래 만든 장치들 가운데 한 갈래다. 앞에는 서버가 모든 것을 판단하던 키트가 있었고, 옆에는 냉장고 안에 재배실을 넣은 완제품이 있다.
+
+| 갈래 | 무엇 | 어디서 읽나 |
+|---|---|---|
+| 키트 1·2세대, 통합제어기 초기형 | 서버가 판단하던 초기 장치들 | [docs/product-family.md](docs/product-family.md) |
+| 냉장고팜 3세대 · 5세대 | 완제품과 그 다음 세대 개발기 | [냉장고팜 쇼케이스](https://github.com/yeyebee/refrigerator-farm-showcase) |
+| **KS X 3267 통합제어기** | 표준 RS485 로 여러 제조사 노드를 묶는 온실용 제어기 | **이 저장소** |
+| 레거시 서버 → Rust 포털 | 위 장치들을 받는 두 서버와, 옮기는 중인 과정 | [docs/server-migration.md](docs/server-migration.md) |
+
+세대를 건너며 같은 방향으로 움직인 것이 둘 있다. **판단이 서버에서 장치로 내려왔고**, 보드 사이의 약속이 **우리끼리의 형식에서 표준으로** 옮겨 갔다.
 
 ---
 
@@ -86,6 +102,8 @@ seriallink-showcase/
 │   ├── operations.md        # 검증 이후 운영 편의성 (async purge · sensor prune · addr · alias)
 │   ├── stack-decisions.md   # ADR (스택 선택 근거 — Rust/Timescale/SvelteKit/LVGL 등, ADR-010~012 추가)
 │   ├── mqtt-topics.md       # MQTT topic 스키마 + payload 예시 + backend ingest 흐름
+│   ├── product-family.md    # 제품군 계보 — 키트 1세대에서 통합제어기까지 (v1.3)
+│   ├── server-migration.md  # 레거시 서버에서 Rust 포털로 — 옮기는 중인 서버 (v1.3)
 │   └── assets/automation/   # HMI 자동 탭 화면 (실기 프레임버퍼 캡처)
 └── firmware/
     └── README.md            # 펌웨어 컴포넌트 요약 (master/slave/p4)
@@ -111,6 +129,8 @@ seriallink-showcase/
 | 검증 이후 운영 편의성 UI | [docs/operations.md](docs/operations.md) |
 | 스택 선택 근거 (ADR) | [docs/stack-decisions.md](docs/stack-decisions.md) |
 | MQTT topic 스키마·payload | [docs/mqtt-topics.md](docs/mqtt-topics.md) |
+| 이 제어기 앞뒤에 어떤 장치가 있었나 | [docs/product-family.md](docs/product-family.md) |
+| 옛 서버와 새 서버는 어떻게 같이 도나 | [docs/server-migration.md](docs/server-migration.md) |
 | 펌웨어 컴포넌트 구조 · 빌드 | [firmware/README.md](firmware/README.md) |
 
 ---
@@ -148,6 +168,7 @@ seriallink-showcase/
 | `v1.0-blog` | 2026-07 | 블로그 발행 — 구현과 전수 검증 |
 | `v1.1-blog` | 2026-07 | 운영 편의성 · ADR · MQTT topic 문서 신설 |
 | `v1.2-blog` | 2026-12 | 검증 이후의 교훈 · 자동 제어 · EC 측정기 스니핑 · 펌웨어 현황 (그 사이 쌓인 HMI·감사 반영·ADR-009 포함) |
+| `v1.3-blog` | 2026-12 | 제품군 계보 · 레거시 서버에서 Rust 포털로 |
 
 ---
 
@@ -157,7 +178,7 @@ seriallink-showcase/
 
 ```
 SerialLink — KS X 3267 스마트팜 통합 제어기 (2026).
-https://github.com/yeyebee/seriallink-showcase (tag: v1.2-blog)
+https://github.com/yeyebee/seriallink-showcase (tag: v1.3-blog)
 ```
 
 ---
